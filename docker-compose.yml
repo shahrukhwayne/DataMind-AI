@@ -1,0 +1,49 @@
+# Production-style stack: Streamlit UI + FastAPI + PostgreSQL.
+#   1. cp .env.example .env   and set SECRET_KEY and POSTGRES_PASSWORD (and optionally an AI key)
+#   2. docker compose up --build
+# NOTE: these files were written and reviewed but could not be built in the authoring sandbox (no Docker).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: datamind
+      POSTGRES_DB: datamind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datamind"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: {context: ., dockerfile: docker/Dockerfile.backend}
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env (>= 32 chars)}
+      METADATA_DB_URL: postgresql+psycopg://datamind:${POSTGRES_PASSWORD}@db:5432/datamind
+      ANALYTICS_DB_URL: postgresql+psycopg://datamind:${POSTGRES_PASSWORD}@db:5432/datamind
+      ENABLE_DOCS: ${ENABLE_DOCS:-false}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LLM_SEND_SAMPLE_VALUES: ${LLM_SEND_SAMPLE_VALUES:-true}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+    volumes:
+      - appdata:/app/data
+    ports: ["8000:8000"]
+
+  frontend:
+    build: {context: ., dockerfile: docker/Dockerfile.frontend}
+    depends_on:
+      backend: {condition: service_healthy}
+    environment:
+      API_BASE_URL: http://backend:8000
+    ports: ["8501:8501"]
+
+volumes:
+  pgdata:
+  appdata:

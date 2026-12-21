@@ -1,0 +1,10 @@
+-r backend.txt
+-r frontend.txt
+-r postgres.txt
+pytest>=9.0,<10.0
+pytest-cov>=7.0,<8.0
+httpx2>=2.16,<3.0   # FastAPI's TestClient uses it (the httpx integration is deprecated)
+pypdf>=5.0,<7.0     # reads generated PDFs back in tests
+ruff>=0.17,<1.0
+# Optional: embedded PostgreSQL so the whole suite can run against a real server (TEST_POSTGRES=1)
+pgserver>=0.1.4

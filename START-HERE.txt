@@ -1,0 +1,17 @@
+DATAMIND AI – READY-TO-RUN PACKAGE
+================================
+
+1) Extract this ZIP to a folder, for example C:\Users\<you>\Downloads\DataMind-AI.
+2) Open PowerShell in that extracted folder.
+3) Run: Set-ExecutionPolicy -Scope Process Bypass
+4) Run: .\setup-windows.ps1
+5) Open .env in Notepad and paste your OWN Groq API key after GROQ_API_KEY=. Save it.
+6) Terminal 1: .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
+7) Terminal 2 (same folder): .\.venv\Scripts\python.exe -m streamlit run frontend\Home.py
+8) Open http://localhost:8501
+
+IMPORTANT
+- The setup script creates .venv on your Windows PC and installs dependencies. A copied Python venv is not portable, so it is created locally instead of being bundled.
+- Your API key is intentionally NOT included. Keep it private; enter it in your local .env file.
+- The local data/ folder/database from your previous installation is not included. Copy your old data folder into this extracted project only after stopping the old DataMind backend. Keep a backup first. If you do not have it, you can upload datasets again.
+- Never share your .env file or API key.

@@ -1,0 +1,4 @@
+streamlit>=1.67,<2.0
+pandas>=3.0,<4.0
+plotly>=6.0,<8.0
+httpx>=0.28,<1.0
