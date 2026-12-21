@@ -30,3 +30,6 @@ ignore = [
 # The rule-based analyst assembles SQL from our own column metadata (always quoted) and database values
 # (quotes escaped); every statement it produces is then re-validated by sql_validator before execution.
 "backend/app/services/rule_analyst.py" = ["S608"]
+
+[tool.vercel]
+entrypoint = "main:app"
