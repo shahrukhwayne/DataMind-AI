@@ -35,7 +35,11 @@ class ApiClient:
         transport: httpx.BaseTransport | None = None,
         token: str | None = None,
     ) -> None:
-        self.base_url = (base_url or os.getenv("API_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+        self.base_url = (
+            base_url
+            or os.getenv("API_BASE_URL")
+            or "https://data-mind-ai-nine.vercel.app"
+        ).rstrip("/")
         self._timeout, self._transport, self.token = timeout, transport, token
 
     # ------------------------------------------------------------------ core
